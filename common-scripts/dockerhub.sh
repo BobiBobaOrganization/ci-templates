@@ -17,14 +17,6 @@ get_docker_image_latest_version() {
     fi
     # Fetch the tags from Docker Hub API
     response=$(curl -s -H "Authorization: Bearer $token" "https://hub.docker.com/v2/repositories/${user}/${repository}/tags")
-    latest_name=$(echo "$response" | jq -r '.results | map(select(.content_type == "image")) |
-max_by(.last_updated) | .name')
+    latest_name=$(echo "$response" | jq -r '.results | map(select(.content_type == "image")) | max_by(.last_updated) | .name')
     echo "$latest_name"
-}
-
-increment_patch_version() {
-    local version=$1
-    IFS='.' read -r major minor patch <<< "$version"
-    patch=$((patch + 1))
-    echo "$major.$minor.$patch"
 }
