@@ -21,3 +21,10 @@ get_docker_image_latest_version() {
 max_by(.last_updated) | .name')
     echo "$latest_name"
 }
+
+increment_patch_version() {
+    local version=$1
+    IFS='.' read -r major minor patch <<< "$version"
+    patch=$((patch + 1))
+    echo "$major.$minor.$patch"
+}
