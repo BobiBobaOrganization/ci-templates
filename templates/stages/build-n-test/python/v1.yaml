@@ -26,6 +26,8 @@ stages:
           versionSpec: '$(python.version)'
         displayName: 'Use Python $(python.version)'
       - script: |
+          echo "${{ parameters.appVersion }}"
+          echo "$(APPLICATION_VERSION)"
           python -m pip install --upgrade pip
           pip install -r requirements.txt
         displayName: 'Install dependencies'
