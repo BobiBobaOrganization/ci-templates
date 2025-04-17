@@ -19,7 +19,7 @@ stages:
   jobs:
   - job: Build_and_Push
     variables:
-      APPLICATION_VERSION: $${{ parameters.appVersion }}
+      APPLICATION_VERSION: ${{ parameters.appVersion }}
     steps:
     - task: Docker@2
       displayName: Login to Dockerhub
