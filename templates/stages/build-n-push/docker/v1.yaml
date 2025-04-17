@@ -1,0 +1,50 @@
+parameters:
+- name: appVersion
+  type: string
+- name: dockerRepo
+  type: string
+- name: serviceName
+  type: string
+- name: dockerToken
+  type: string
+- name: azureRegistry
+  type: string
+
+stages:
+- stage: Docker_Build_and_Push
+  dependsOn: 
+  - Pre_Build 
+  - Project_Build_and_Test
+  condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+  jobs:
+  - job: Build_and_Push
+    variables:
+      APPLICATION_VERSION: $${{ parameters.appVersion }}
+    steps:
+    - task: Docker@2
+      displayName: Login to Dockerhub
+      inputs:
+        command: login
+        containerRegistry: ${{ parameters.azureRegistry }}
+    - task: Docker@2
+      displayName: Build Docker Image
+      inputs:
+        command: buildAndPush
+        repository: ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}
+        tags: |
+          $(APPLICATION_VERSION)
+    - task: Bash@3
+      displayName: 'Save Docker image'
+      inputs:
+        targetType: 'inline'
+        script: |
+          echo "$(docker image ls)"
+          echo ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}:$(APPLICATION_VERSION)"
+          mkdir "$(Build.ArtifactStagingDirectory)/Dockerimage"
+          docker save ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}:$(APPLICATION_VERSION) -o $(Build.ArtifactStagingDirectory)/Dockerimage/image-${{ parameters.serviceName }}-$(APPLICATION_VERSION).tar
+    - task: PublishPipelineArtifact@1
+      displayName: 'Publish Docker image in pipeline artifacts'
+      inputs:
+        targetPath: '$(Build.ArtifactStagingDirectory)/Dockerimage/image-${{ parameters.serviceName }}-$(APPLICATION_VERSION).tar'
+        artifact: 'DockerImage'
+        publishLocation: 'pipeline'
