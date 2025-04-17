@@ -1,3 +1,7 @@
+parameters:
+- name: appVersion
+  type: string
+
 stages:
 - stage: Project_Build_and_Test
   dependsOn: "Pre_Build"
