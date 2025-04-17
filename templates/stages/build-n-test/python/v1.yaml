@@ -17,7 +17,7 @@ stages:
         #Python312:
          # python.version: '3.12'
     variables:
-      APPLICATION_VERSION: ${{ parameters.appVersion }}
+      APPLICATION_VERSION: "${{ parameters.appVersion }}"
       TEST_MODE: true
       DATABASE_URL: bobiboba
     steps:
