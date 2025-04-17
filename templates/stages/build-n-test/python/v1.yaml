@@ -27,7 +27,7 @@ stages:
         displayName: 'Use Python $(python.version)'
       - script: |
           echo "${{ parameters.appVersion }}"
-          APPLICATION_VERSION = ${{ parameters.appVersion }}
+          #APPLICATION_VERSION = ${{ parameters.appVersion }}
           echo "$(APPLICATION_VERSION)"
           python -m pip install --upgrade pip
           pip install -r requirements.txt
