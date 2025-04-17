@@ -12,7 +12,7 @@ parameters:
   type: string
 
 stages:
-- stage: PreBuild
+- stage: Pre_Build
   condition: always()
   jobs:
   - job: Pre_Build_Analysis
