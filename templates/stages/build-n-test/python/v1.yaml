@@ -17,7 +17,7 @@ stages:
         #Python312:
          # python.version: '3.12'
     variables:
-      APPLICATION_VERSION: $[stageDependencies.Pre_Build.outputs['Pre_Build_Analysis.stepb.APPVERSION']]
+      APPLICATION_VERSION: ${{ parameters.appVersion }}
       TEST_MODE: true
       DATABASE_URL: bobiboba
     steps:
