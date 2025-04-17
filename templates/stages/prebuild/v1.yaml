@@ -44,6 +44,7 @@ stages:
           ((parts[3]++))
           NEW_VERSION="${parts[1]}.${parts[2]}.${parts[3]}"
           echo "##vso[task.setvariable variable=APPVERSION;isOutput=true]$NEW_VERSION"
+          echo $(NEW_VERSION)
         else
           info_msg "MANUALLY_SETUP_APP_VERSION is set to ${{ parameters.manualAppVersion }}"
           echo "##vso[task.setvariable variable=APPVERSION;isOutput=true]${{ parameters.manualAppVersion }}"
