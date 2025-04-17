@@ -4,7 +4,7 @@ parameters:
 
 stages:
 - stage: Project_Build_and_Test
-  dependsOn: ["Pre_Build", "Set_App_Ver"]
+  dependsOn: "Pre_Build"
   condition: succeeded()
   jobs:
   - job: Build_And_Test
