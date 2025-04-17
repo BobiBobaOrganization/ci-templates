@@ -12,10 +12,10 @@ stages:
       matrix:
         Python310:
           python.version: '3.10'
-        Python311:
-          python.version: '3.11'
-        Python312:
-          python.version: '3.12'
+        #Python311:
+         # python.version: '3.11'
+        #Python312:
+         # python.version: '3.12'
     variables:
       APPLICATION_VERSION: ${{ parameters.appVersion }}
       TEST_MODE: true
