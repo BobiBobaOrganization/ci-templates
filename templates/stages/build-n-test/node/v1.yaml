@@ -1,0 +1,46 @@
+parameters:
+- name: appVersion
+  type: string
+
+stages:
+- stage: Project_Build_and_Test
+  dependsOn: Pre_Build
+  condition: succeeded()
+  jobs:
+  - job: Build_And_Test
+    variables:
+      DATABASE_URL: testing
+      TEST_MODE: true
+      APPLICATION_VERSION: ${{ parameters.appVersion }}
+    steps:
+    - task: UseNode@1
+      inputs:
+        version: '20.x'
+      displayName: 'Install Node.js'
+
+    - script: |
+        npm install
+      displayName: 'npm install'
+
+    - script: |
+        npm run build
+      displayName: 'npm build'
+
+    - script: |
+        npm test
+      displayName: 'npm test'
+
+    - task: CopyFiles@2
+      inputs:
+        sourceFolder: '$(Build.SourcesDirectory)'
+        contents: |
+          src/*
+        targetFolder: '$(Build.ArtifactStagingDirectory)'
+      displayName: 'Copy project files'
+
+    - task: PublishPipelineArtifact@1
+      inputs:
+        artifactName: node-art
+        targetPath: '$(Build.ArtifactStagingDirectory)'
+        publishLocation: 'pipeline'
+      displayName: 'Publish npm artifact'
