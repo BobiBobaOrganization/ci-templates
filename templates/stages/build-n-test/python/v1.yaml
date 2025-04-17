@@ -46,4 +46,4 @@ stages:
       - script: |
           pip install pytest pytest-azurepipelines
           pytest
-       displayName: 'Build and Test'
+        displayName: 'Build and Test'
