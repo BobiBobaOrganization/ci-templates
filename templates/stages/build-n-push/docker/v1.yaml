@@ -40,8 +40,9 @@ stages:
         script: |
           echo "$(docker image ls)"
           echo ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}:$(APPLICATION_VERSION)"
-          echo $(Build.ArtifactStagingDirectory)/Dockerimage
-          mkdir $(Build.ArtifactStagingDirectory)/Dockerimage
+          echo "$(Build.ArtifactStagingDirectory)/Dockerimage" 
+          mkdir "$(Build.ArtifactStagingDirectory)/Dockerimage"
+          echo ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}:$(APPLICATION_VERSION) -o $(Build.ArtifactStagingDirectory)/Dockerimage/image-${{ parameters.serviceName }}-$(APPLICATION_VERSION).tar
           docker save ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}:$(APPLICATION_VERSION) -o $(Build.ArtifactStagingDirectory)/Dockerimage/image-${{ parameters.serviceName }}-$(APPLICATION_VERSION).tar
     - task: PublishPipelineArtifact@1
       displayName: 'Publish Docker image in pipeline artifacts'
