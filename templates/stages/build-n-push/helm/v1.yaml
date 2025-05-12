@@ -13,6 +13,9 @@ parameters:
 stages:
 - stage: Helm_Chart_Pack_and_Push
   displayName: Build and Push Helm Chart
+  dependsOn: 
+  - Pre_Build 
+#   - Project_Build_and_Test
   jobs:
   - job: HelmPush
     displayName: Package and Push Helm Chart
@@ -24,7 +27,7 @@ stages:
         helmVersionToInstall: 'latest'
 
     - script: |
-        helm registry login "oci://registry-1.docker.io/${{ parameters.dockerRepo }}" --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
+        helm registry login registry-1.docker.io --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
 
         helm package k8/${{ parameters.serviceName }} --version ${{ parameters.appVersion }} --app-version ${{ parameters.appVersion }}
 
