@@ -24,10 +24,10 @@ stages:
         helmVersionToInstall: 'latest'
 
     - script: |
-        helm registry login "oci\://registry-1.docker.io/${{ parameters.dockerRepo }}" --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
+        helm registry login "oci://registry-1.docker.io/${{ parameters.dockerRepo }}" --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
 
         helm package k8/${{ parameters.serviceName }} --version ${{ parameters.appVersion }} --app-version ${{ parameters.appVersion }}
 
-        helm push ${{ parameters.serviceName }}-${{ parameters.appVersion }}.tgz "oci\://registry-1.docker.io/${{ parameters.dockerRepo }}"
+        helm push ${{ parameters.serviceName }}-${{ parameters.appVersion }}.tgz "oci://registry-1.docker.io/${{ parameters.dockerRepo }}"
 
       displayName: 'Package and Push Helm Chart to ACR'
