@@ -40,7 +40,7 @@ stages:
         info_msg "Build.StagingDirectory: $(Build.StagingDirectory)"
         if [ -z "${{ parameters.manualAppVersion }}" ]; then
           echo "${{ parameters.serviceName }} ${{ parameters.dockerRepo }} ${{ parameters.dockerToken }}"
-          IFS=$'\n' read -d '' -r -a parts < <(get_docker_image_latest_version "${{ parameters.serviceName }}" "${{ parameters.dockerRepo }}" "${{ parameters.dockerToken }}" | sed 's/\./\n/g')
+          IFS=$'\n' read -d '' -r -a parts < <(get_docker_image_latest_version "${{ parameters.serviceName }}" "${{ parameters.dockerRepo }}" "${{ parameters.dockerToken }}" "image" | sed 's/\./\n/g')
           ((parts[2]++))
           NEW_VERSION="${parts[0]}.${parts[1]}.${parts[2]}"
           echo $(get_docker_image_latest_version "${{ parameters.serviceName }}" "${{ parameters.dockerRepo }}" "${{ parameters.dockerToken }}")
