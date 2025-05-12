@@ -11,7 +11,7 @@ parameters:
   type: string
 
 stages:
-- stage: BuildAndPushHelmChart
+- stage: Helm_Chart_Pack_and_Push
   displayName: Build and Push Helm Chart
   jobs:
   - job: HelmPush
