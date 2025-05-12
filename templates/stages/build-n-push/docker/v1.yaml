@@ -32,6 +32,7 @@ stages:
         command: buildAndPush
         repository: ${{ parameters.dockerRepo }}/${{ parameters.serviceName }}
         tags: |
+          latest
           $(APPLICATION_VERSION)
     - script: |
         echo "$(docker image ls)"
