@@ -1,0 +1,40 @@
+parameters:
+- name: appVersion
+  type: string
+- name: dockerRepo
+  type: string
+- name: serviceName
+  type: string
+- name: dockerToken
+  type: string
+- name: azureRegistry
+  type: string
+
+stages:
+- stage: Helm_Chart_Pack_and_Push
+  displayName: Build and Push Helm Chart
+  
+  dependsOn: 
+  - Pre_Build 
+  jobs:
+  - job: HelmPush
+    variables:
+      APPLICATION_VERSION: ${{ parameters.appVersion }}
+    displayName: Package and Push Helm Chart
+    pool:
+      vmImage: 'ubuntu-latest'
+    steps:
+    - task: HelmInstaller@1
+      inputs:
+        helmVersionToInstall: 'latest'
+
+    - script: |
+        helm registry login registry-1.docker.io --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
+
+        helm package k8/${{ parameters.serviceName }} --version latest --app-version $(APPLICATION_VERSION)
+        helm push ${{ parameters.serviceName }}-$(APPLICATION_VERSION).tgz "oci://registry-1.docker.io/${{ parameters.dockerRepo }}"
+
+        helm package k8/${{ parameters.serviceName }} --version $(APPLICATION_VERSION) --app-version $(APPLICATION_VERSION)
+        helm push ${{ parameters.serviceName }}-$(APPLICATION_VERSION).tgz "oci://registry-1.docker.io/${{ parameters.dockerRepo }}"
+
+      displayName: 'Package and Push Helm Chart to ACR'
