@@ -24,7 +24,7 @@ stages:
         helmVersionToInstall: 'latest'
 
     - script: |
-        helm registry login ${{ parameters.dockerRepo }} --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
+        helm registry login oci://registry-1.docker.io/${{ parameters.dockerRepo }} --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
 
         helm package k8/${{ parameters.serviceName }} --version ${{ parameters.appVersion }} --app-version ${{ parameters.appVersion }}
 
