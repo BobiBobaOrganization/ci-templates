@@ -33,7 +33,7 @@ stages:
     - script: |
         helm registry login 'oci://registry-1.docker.io/${{ parameters.dockerRepo }}' --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
 
-        helm package k8/${{ parameters.serviceName }} --version $(APPLICATION_VERSION) --app-version $(APPLICATION_VERSION)
+        helm package k8/${{ parameters.serviceName }} --app-version $(APPLICATION_VERSION)
         helm push ${{ parameters.serviceName }}-$(APPLICATION_VERSION).tgz "oci://registry-1.docker.io/${{ parameters.dockerRepo }}"
 
       displayName: 'Package and Push Helm Chart to ACR'
