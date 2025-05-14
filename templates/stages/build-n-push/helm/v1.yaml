@@ -16,8 +16,8 @@ stages:
   
   dependsOn: 
   - Pre_Build 
-  - Project_Build_and_Test
-  - Docker_Build_and_Push
+  # - Project_Build_and_Test
+  # - Docker_Build_and_Push
   jobs:
   - job: HelmPush
     variables:
