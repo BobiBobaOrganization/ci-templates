@@ -28,7 +28,7 @@ stages:
     steps:
     - task: HelmInstaller@1
       inputs:
-        helmVersionToInstall: 'latest'
+        helmVersionToInstall: '3.17.3'
 
     - script: |
         helm registry login registry-1.docker.io --username ${{ parameters.dockerRepo }} --password ${{ parameters.dockerToken }}
